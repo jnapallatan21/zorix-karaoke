@@ -1,9 +1,9 @@
 {
   "rewrites": [
-    {
-      "source": "/((?!js/|MidiEngine\.js|ZorixFluid\.js|manifest\.json|sw\.js|icons/|.*\\..*).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/host", "destination": "/index.html" },
+    { "source": "/join", "destination": "/index.html" },
+    { "source": "/party/(.*)", "destination": "/index.html" }
   ],
   "headers": [
     {
@@ -13,7 +13,13 @@
       ]
     },
     {
-      "source": "/(js/.*|MidiEngine\.js|ZorixFluid\.js)",
+      "source": "/js/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(MidiEngine.js|ZorixFluid.js)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
